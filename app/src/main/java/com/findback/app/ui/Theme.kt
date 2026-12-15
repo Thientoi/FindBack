@@ -76,6 +76,7 @@ private val FbShapes = Shapes(
     small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(12.dp), large = RoundedCornerShape(16.dp)
 )
 
+/** Áp dụng bảng màu sáng/tối, bộ chữ và bo góc thống nhất cho toàn bộ ứng dụng. */
 @Composable
 fun FindBackTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     androidx.compose.runtime.CompositionLocalProvider(LocalFb provides if (dark) DarkFb else LightFb) {

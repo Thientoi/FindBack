@@ -50,6 +50,7 @@ import com.findback.app.slotLabel
 import java.util.Calendar
 
 // ---------- Thống kê ----------
+/** Màn hình thống kê theo tháng, tỷ lệ hoàn trả, bản đồ nhiệt điểm nóng và xuất CSV. */
 @Composable
 fun StatsScreen(vm: AppViewModel, onItem: (String) -> Unit) {
     val ctx = LocalContext.current
@@ -173,6 +174,7 @@ private fun StatCard(label: String, value: Int, color: androidx.compose.ui.graph
 }
 
 // ---------- Sơ đồ tủ lưu giữ ----------
+/** Màn hình sơ đồ 3 tủ A/B/C (24 ngăn) hiển thị trạng thái lưu giữ và cho phép tiếp nhận nhanh từ ngăn trống. */
 @Composable
 fun LockersScreen(vm: AppViewModel, onItem: (String) -> Unit, onFreeSlot: (String) -> Unit) {
     val occ = vm.occupiedSlots()

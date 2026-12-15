@@ -423,7 +423,7 @@ fun StudentSearchScreen(vm: AppViewModel, onClaim: (Item) -> Unit) {
 }
 
 /** Sinh viên chỉ tìm theo tên, loại và nơi nhặt – không tìm theo đặc điểm ẩn. */
-private fun matchesPublic(item: Item, q: String): Boolean {
+internal fun matchesPublic(item: Item, q: String): Boolean {
     if (q.isBlank()) return true
     val hay = com.findback.app.normalize("${item.name} ${item.category.label} ${item.foundPlace}")
     return com.findback.app.normalize(q).split(" ").filter { it.isNotBlank() }.all { hay.contains(it) }
