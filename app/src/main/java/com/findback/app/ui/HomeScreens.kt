@@ -117,6 +117,7 @@ fun SearchBar(query: String, onQuery: (String) -> Unit, placeholder: String, mod
     )
 }
 
+/** Tìm kiếm không phân biệt dấu theo mã hồ sơ, tên, loại đồ, nơi nhặt, đặc điểm và vị trí tủ. */
 fun matchesQuery(item: Item, q: String): Boolean {
     if (q.isBlank()) return true
     val hay = normalize("${item.id} ${item.name} ${item.category.label} ${item.foundPlace} ${item.features} ${item.storage}")
@@ -319,6 +320,7 @@ fun EmptyState(title: String, sub: String) {
 }
 
 // ---------- Tra cứu đồ ----------
+/** Màn hình tra cứu hồ sơ cho nhân viên và quản trị viên với bộ lọc loại đồ, nơi nhặt, thời gian và trạng thái. */
 @Composable
 fun SearchScreen(vm: AppViewModel, onItem: (String) -> Unit) {
     var q by rememberSaveable { mutableStateOf("") }
